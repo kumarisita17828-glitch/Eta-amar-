@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sarkata Studio Pro - Advanced AI Video</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #050505, #1a0b2e, #240012); 
+            color: white; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            min-height: 100vh; 
+            margin: 0; 
+            padding: 20px; 
+            box-sizing: border-box; 
+        }
+        .container { 
+            background: rgba(10, 10, 15, 0.85); 
+            padding: 40px; 
+            border-radius: 20px; 
+            box-shadow: 0 0 30px rgba(255, 42, 95, 0.4); 
+            width: 100%; 
+            max-width: 850px; 
+            border: 1px solid #ff2a5f;
+        }
+        h1 { 
+            color: #ff2a5f; 
+            text-shadow: 0 0 15px rgba(255, 42, 95, 0.8); 
+            font-size: 2.8em;
+            margin-bottom: 5px;
+            text-align: center;
+        }
+        p { color: #b3b3b3; margin-bottom: 30px; text-align: center; }
+        
+        .controls-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .control-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        label {
+            color: #00d2ff;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        select, input[type="number"] {
+            background: #111;
+            color: #fff;
+            border: 2px solid #333;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        select:focus, input[type="number"]:focus {
+            border-color: #00d2ff;
+            box-shadow: 0 0 10px rgba(0,210,255,0.2);
+        }
+        
+        textarea { 
+            width: 100%; 
+            height: 120px; 
+            background: #0a0a0a; 
+            color: #fff; 
+            border: 2px solid #333; 
+            border-radius: 12px; 
+            padding: 15px; 
+            font-size: 16px; 
+            resize: none; 
+            outline: none; 
+            box-sizing: border-box; 
+            margin-bottom: 25px; 
+            transition: 0.3s;
+        }
+        textarea:focus { border-color: #ff2a5f; box-shadow: inset 0 0 15px rgba(255,42,95,0.2); }
+        
+        button { 
+            background: linear-gradient(45deg, #ff2a5f, #ff4775); 
+            color: white; 
+            border: none; 
+            padding: 15px 40px; 
+            font-size: 18px; 
+            border-radius: 10px; 
+            cursor: pointer; 
+            transition: 0.3s; 
+            font-weight: bold; 
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        button:hover { box-shadow: 0 0 25px rgba(255, 42, 95, 0.6); transform: scale(1.02); }
+        button:disabled { background: #444; color: #888; cursor: not-allowed; box-shadow: none; transform: none; }
+        
+        #status-box {
+            background: #1a1a1a;
+            border-left: 4px solid #00d2ff;
+            padding: 15px;
+            margin-top: 25px;
+            display: none;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .status-text { color: #00d2ff; font-size: 16px; margin: 0; animation: pulse 1.5s infinite; }
+        .status-details { color: #888; font-size: 12px; margin-top: 5px; }
+
+        @keyframes pulse { 0% { opacity: 0.6; } 50% { opacity: 1; } 100% { opacity: 0.6; } }
+        
+        #video-container { margin-top: 35px; display: none; text-align: center; }
+        video { 
+            width: 100%; 
+            border-radius: 12px; 
+            border: 2px solid #00d2ff; 
+            box-shadow: 0 0 25px rgba(0,210,255,0.3); 
+            background: #000;
+        }
+        
+        .download-btn { 
+            background: #00d2ff; 
+            margin-top: 20px; 
+            display: inline-block; 
+            text-decoration: none; 
+            padding: 12px 35px; 
+            border-radius: 8px; 
+            color: #000; 
+            font-weight: bold; 
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+        .download-btn:hover { background: #fff; box-shadow: 0 0 20px #00d2ff; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>SARKATA STUDIO PRO</h1>
+        <p>Advanced Dashboard - No API Key Required</p>
+        
+        <div class="controls-row">
+            <div class="control-group">
+                <label for="qualitySelect">Video Quality</label>
+                <select id="qualitySelect">
+                    <option value="720p">HD (720p) - Fast Render</option>
+                    <option value="1080p" selected>Full HD (1080p) - Standard</option>
+                    <option value="4k">4K Ultra HD - Very Slow Render</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label for="lengthInput">Video Length (Seconds)</label>
+                <input type="number" id="lengthInput" value="30" min="5" max="3600" placeholder="e.g. 60 for 1 min">
+            </div>
+        </div>
+
+        <textarea id="promptInput" placeholder="Kisi bhi topic par likhein... Jaise: Ek purana mandir jahan raat mein ghantiyan bajti hain, ya koi ancient rahasya..."></textarea>
+        
+        <button id="generateBtn" onclick="simulateVideoGeneration()">Generate Masterpiece</button>
+
+        <div id="status-box">
+            <p class="status-text" id="status-main">Initiating Engine...</p>
+            <p class="status-details" id="status-sub">Preparing resources for generation.</p>
+        </div>
+
+        <div id="video-container">
+            <video id="outputVideo" controls>
+                <source id="videoSource" src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                Aapka browser video tag support nahi karta.
+            </video>
+            <br>
+            <a href="https://www.w3schools.com/html/mov_bbb.mp4" download="Studio_Pro_Video.mp4" class="download-btn" id="downloadBtn">Download Video</a>
+        </div>
+    </div>
+
+    <script>
+        function simulateVideoGeneration() {
+            const prompt = document.getElementById('promptInput').value;
+            const quality = document.getElementById('qualitySelect').value;
+            const length = document.getElementById('lengthInput').value;
+
+            if (prompt.trim() === "") {
+                alert("Prompt khali hai! Kripya apna topic darj karein.");
+                return;
+            }
+
+            const btn = document.getElementById('generateBtn');
+            const statusBox = document.getElementById('status-box');
+            const statusMain = document.getElementById('status-main');
+            const statusSub = document.getElementById('status-sub');
+            const videoContainer = document.getElementById('video-container');
+
+            // Processing State
+            btn.disabled = true;
+            btn.innerText = "Generating Video...";
+            statusBox.style.display = "block";
+            videoContainer.style.display = "none";
+
+            statusMain.innerText = "Rendering " + quality.toUpperCase() + " Video...";
+            statusSub.innerText = "Topic: '" + prompt.substring(0, 30) + "...' | Duration Target: " + length + " seconds.";
+
+            // Simulate the delay of AI generation
+            setTimeout(() => {
+                btn.disabled = false;
+                btn.innerText = "Create Another Video";
+                statusBox.style.display = "none";
+                videoContainer.style.display = "block";
+            }, 5000); 
+        }
+    </script>
+</body>
+</html>
